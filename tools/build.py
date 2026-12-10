@@ -54,6 +54,37 @@ def icon(name, cls=""):
     return f'<svg{c} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{path}"/></svg>'
 
 
+def _icon_path(name):
+    with open(os.path.join(ROOT, "tools", "icons", name + ".svg"), encoding="utf-8") as fh:
+        return re.search(r'<path d="([^"]+)"', fh.read()).group(1)
+
+
+def brand_icon(name, cls="brand"):
+    """Full-colour network logo (official brand colours), drawn from the same glyphs."""
+    d = _icon_path(name)
+    if name == "facebook":
+        inner = f'<circle cx="12" cy="12" r="11" fill="#fff"/><path fill="#0866FF" d="{d}"/>'
+    elif name == "instagram":
+        inner = ('<defs><radialGradient id="ig-g" cx="0.3" cy="1.07" r="1.3">'
+                 '<stop offset="0" stop-color="#FFDD55"/><stop offset=".1" stop-color="#FFDD55"/>'
+                 '<stop offset=".5" stop-color="#FF543E"/><stop offset="1" stop-color="#C837AB"/></radialGradient>'
+                 '<linearGradient id="ig-b" x1="0" y1="0" x2=".3" y2=".6"><stop offset="0" stop-color="#3771C8"/>'
+                 '<stop offset="1" stop-color="#6600FF" stop-opacity="0"/></linearGradient></defs>'
+                 '<rect width="24" height="24" rx="6.5" fill="url(#ig-g)"/><rect width="24" height="24" rx="6.5" fill="url(#ig-b)"/>'
+                 f'<path fill="#fff" transform="translate(4.2 4.2) scale(.65)" d="{d}"/>')
+    elif name == "tiktok":
+        inner = (f'<path fill="#25F4EE" transform="translate(-.7 -.5)" d="{d}"/>'
+                 f'<path fill="#FE2C55" transform="translate(.7 .5)" d="{d}"/>'
+                 f'<path fill="#fff" d="{d}"/>')
+    elif name == "youtube":
+        inner = f'<path fill="#fff" d="M9 8h7v8H9z"/><path fill="#FF0000" d="{d}"/>'
+    elif name == "linkedin":
+        inner = f'<rect x="1.5" y="1.5" width="21" height="21" rx="2" fill="#fff"/><path fill="#0A66C2" d="{d}"/>'
+    else:  # x: monochrome by design
+        inner = f'<path fill="#fff" d="{d}"/>'
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{inner}</svg>'
+
+
 PLATFORMS = [("facebook", "Facebook"), ("instagram", "Instagram"), ("tiktok", "TikTok"),
              ("youtube", "YouTube"), ("linkedin", "LinkedIn"), ("x", "X")]
 
@@ -361,7 +392,7 @@ def pillar_icons():
 
 def platforms_html():
     return '<ul class="platforms">' + "".join(
-        f'<li>{icon(k)}<span>{e(lbl)}</span></li>' for k, lbl in PLATFORMS) + "</ul>"
+        f'<li>{brand_icon(k)}<span>{e(lbl)}</span></li>' for k, lbl in PLATFORMS) + "</ul>"
 
 
 # ---------------------------------------------------------------- pages
@@ -369,7 +400,7 @@ def platforms_html():
 def build_home():
     c, p, g = pillar_icons()
     queue = "".join(
-        f'<li style="--i:{i}">{icon(k)}<span class="name">{e(lbl)}</span>'
+        f'<li style="--i:{i}">{brand_icon(k)}<span class="name">{e(lbl)}</span>'
         f'<span class="state"><span class="s-sched">Scheduled</span><span class="s-pub">Published</span></span></li>'
         for i, (k, lbl) in enumerate(PLATFORMS))
     steps = "".join(
@@ -386,10 +417,10 @@ def build_home():
 <section class="hero" aria-labelledby="hero-h">
   <div class="hero-media" aria-hidden="true">
     <picture>
-      <source media="(min-width: 800px)" srcset="{root}assets/img/hero-poster-1600.webp">
-      <img src="{root}assets/img/hero-poster-800.webp" width="800" height="1000" alt="" fetchpriority="high">
+      <source media="(min-width: 800px)" srcset="{root}assets/img/hero-poster-wide.webp">
+      <img src="{root}assets/img/hero-poster-tall.webp" width="540" height="960" alt="" fetchpriority="high">
     </picture>
-    <video muted loop playsinline preload="none" data-hero-video="{root}assets/video/hero-montage.mp4"></video>
+    <video muted loop playsinline autoplay preload="none" data-hero-video="{root}assets/video/hero-1280.mp4" data-hero-video-tall="{root}assets/video/hero-540x960.mp4"></video>
   </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">

@@ -407,7 +407,7 @@ body.nav-open { overflow: hidden; }
   content: "";
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(180deg, rgba(8,8,8,0.35) 0%, rgba(8,8,8,0.15) 18%, rgba(8,8,8,0.72) 42%, rgba(8,8,8,0.94) 62%, var(--black) 100%);
+    linear-gradient(180deg, rgba(8,8,8,0.3) 0%, rgba(8,8,8,0.05) 16%, rgba(8,8,8,0.5) 40%, rgba(8,8,8,0.86) 64%, var(--black) 100%);
 }
 @media (min-width: 1000px) {
   .hero {
@@ -428,7 +428,7 @@ body.nav-open { overflow: hidden; }
   .hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 56px; }
 }
 
-.hero-title { font-size: clamp(3.05rem, 14.2vw, 6.25rem); line-height: 0.92; }
+.hero-title { text-shadow: 0 2px 24px rgba(0,0,0,.45); font-size: clamp(3.05rem, 14.2vw, 6.25rem); line-height: 0.92; }
 .hero-title .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .hero-title .line > span { display: block; }
 .hero-lede { margin: 16px 0 22px; font-size: 1rem; line-height: 1.55; color: #DCDCDC; }
@@ -641,6 +641,11 @@ body.nav-open { overflow: hidden; }
 }
 .platforms span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .platforms svg { width: 26px; height: 26px; fill: var(--white); }
+@media (max-width: 639px) {
+  .platforms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .platforms li { padding: 16px 6px 14px; gap: 10px; font-size: 0.9rem; }
+  .platforms svg { width: 34px; height: 34px; }
+}
 @media (min-width: 640px) {
   .platforms { grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .platforms li { aspect-ratio: 1 / 0.8; font-size: 0.92rem; gap: 12px; }

@@ -138,8 +138,9 @@
     if (reduceMotion) return false;
     var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (c && (c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || ''))) return false;
-    return window.matchMedia('(min-width: 1000px)').matches;
+    return true;
   }
+  var isWide = function () { return window.matchMedia('(min-width: 800px)').matches; };
 
   function startVideo(video, src) {
     if (!video || !src) return;
@@ -152,9 +153,9 @@
   window.addEventListener('load', function () {
     if (!canPlayRichMedia()) return;
     var hv = document.querySelector('[data-hero-video]');
-    if (hv) startVideo(hv, hv.getAttribute('data-hero-video'));
+    if (hv) startVideo(hv, (!isWide() && hv.getAttribute('data-hero-video-tall')) || hv.getAttribute('data-hero-video'));
     var pv = document.querySelector('[data-phone-video]');
-    if (pv) {
+    if (pv && isWide()) {
       pv.style.position = 'absolute';
       pv.style.inset = '0';
       startVideo(pv, pv.getAttribute('data-phone-video'));
