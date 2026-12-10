@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="../css/site.css?v=bbd015c32d">
+<link rel="stylesheet" href="../css/site.css?v=f16aa868fc">
 <script>
   (function () {
     var d = document.documentElement;
@@ -33,11 +33,10 @@
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
   })();
 </script>
-<script src="../js/site-config.js?v=bbd015c32d"></script>
-<script src="../js/attribution.js?v=bbd015c32d"></script>
-<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>
-<script src="../js/main.js?v=bbd015c32d" defer></script>
-<script src="../js/consultation.js?v=bbd015c32d" defer></script>
+<script src="../js/site-config.js?v=f16aa868fc"></script>
+<script src="../js/attribution.js?v=f16aa868fc"></script>
+<script src="../js/main.js?v=f16aa868fc" defer></script>
+<script src="../js/consultation.js?v=f16aa868fc" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thedurancode.github.io/instant-impact-media-group/#org","name":"Instant Impact Media Group","url":"https://thedurancode.github.io/instant-impact-media-group/","logo":"https://thedurancode.github.io/instant-impact-media-group/assets/brand/logo-960.png","slogan":"Built for Impact. Driven by Results.","parentOrganization":{"@type":"Organization","name":"Motion Core Labs LLC"}}]}</script>
 </head>
 <body>
@@ -49,7 +48,7 @@
     </a>
     <nav class="primary-nav" id="primary-nav" aria-label="Main">
       <ul class="nav-list">
-        <li><a href="../">Home</a></li><li><a href="../services/">Our Services</a></li><li><a href="../work/">Our Work</a></li><li><a href="../industries/">Industries</a></li><li><a href="../how-it-works/">How It Works</a></li><li><a href="../about/">About Us</a></li><li class="nav-cta-item"><a class="btn btn-primary" href="../consultation/" data-cta="nav-mobile">Free Consultation</a></li>
+        <li style="--i:0"><a href="../">Home</a></li><li style="--i:1"><a href="../services/">Our Services</a></li><li style="--i:2"><a href="../work/">Our Work</a></li><li style="--i:3"><a href="../industries/">Industries</a></li><li style="--i:4"><a href="../how-it-works/">How It Works</a></li><li style="--i:5"><a href="../about/">About Us</a></li><li class="nav-cta-item" style="--i:6"><a class="btn btn-primary btn-lg" href="../consultation/" data-cta="nav-mobile">Schedule a Free Consultation</a></li>
       </ul>
     </nav>
     <a class="btn btn-primary header-cta" href="../consultation/" data-cta="header" aria-current="page">Free Consultation</a>
@@ -70,29 +69,21 @@
 </section>
 <section class="section-tight">
   <div class="wrap form-shell">
-    <aside class="form-aside" aria-labelledby="expect-h">
-      <h2 class="h3" id="expect-h" style="margin-bottom:16px">What happens next</h2>
-      <ol class="steps-compact" style="grid-template-columns:1fr">
-        <li><span class="n">1</span><div><strong>We review your request</strong><span class="muted small">A marketing representative looks over your business and goals.</span></div></li>
-        <li><span class="n">2</span><div><strong>We reach out</strong><span class="muted small">We contact you using your preferred contact method.</span></div></li>
-        <li><span class="n">3</span><div><strong>Your free consultation</strong><span class="muted small">We talk through your goals and recommend a content plan. Service details and arrangements are discussed here.</span></div></li>
-      </ol>
-    </aside>
     <div class="form-card">
       <div data-form-status></div>
       <form id="consultation-form" novalidate>
         <div class="form-grid">
-          <div class="field"><label for="firstName">First Name<span class="req" aria-hidden="true">*</span></label><input type="text" id="firstName" name="firstName" autocomplete="given-name" required aria-describedby="firstName-error"><span class="field-error" id="firstName-error"></span></div>
-          <div class="field"><label for="lastName">Last Name<span class="req" aria-hidden="true">*</span></label><input type="text" id="lastName" name="lastName" autocomplete="family-name" required aria-describedby="lastName-error"><span class="field-error" id="lastName-error"></span></div>
-          <div class="field full"><label for="businessName">Business Name<span class="req" aria-hidden="true">*</span></label><input type="text" id="businessName" name="businessName" autocomplete="organization" required aria-describedby="businessName-error"><span class="field-error" id="businessName-error"></span></div>
-          <div class="field"><label for="email">Business Email<span class="req" aria-hidden="true">*</span></label><input type="email" id="email" name="email" autocomplete="email" required inputmode="email" aria-describedby="email-error"><span class="field-error" id="email-error"></span></div>
-          <div class="field"><label for="phone">Phone Number<span class="req" aria-hidden="true">*</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" required inputmode="tel" aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></div>
-          <div class="field"><label for="website">Business Website</label><input type="url" id="website" name="website" autocomplete="url" inputmode="url" placeholder="yourbusiness.com" aria-describedby="website-error"><span class="field-error" id="website-error"></span></div>
-          <div class="field"><label for="location">Business Location<span class="req" aria-hidden="true">*</span></label><span class="hint" id="location-hint">City and state</span><input type="text" id="location" name="location" autocomplete="address-level2" required placeholder="City, State" aria-describedby="location-error location-hint"><span class="field-error" id="location-error"></span></div>
+          <div class="field"><label for="firstName">First Name<span class="req" aria-hidden="true">*</span></label><input type="text" id="firstName" name="firstName" autocomplete="given-name" required autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-describedby="firstName-error"><span class="field-error" id="firstName-error"></span></div>
+          <div class="field"><label for="lastName">Last Name<span class="req" aria-hidden="true">*</span></label><input type="text" id="lastName" name="lastName" autocomplete="family-name" required autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-describedby="lastName-error"><span class="field-error" id="lastName-error"></span></div>
+          <div class="field full"><label for="businessName">Business Name<span class="req" aria-hidden="true">*</span></label><input type="text" id="businessName" name="businessName" autocomplete="organization" required autocapitalize="words" enterkeyhint="next" aria-describedby="businessName-error"><span class="field-error" id="businessName-error"></span></div>
+          <div class="field"><label for="email">Business Email<span class="req" aria-hidden="true">*</span></label><input type="email" id="email" name="email" autocomplete="email" required inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@yourbusiness.com" enterkeyhint="next" aria-describedby="email-error"><span class="field-error" id="email-error"></span></div>
+          <div class="field"><label for="phone">Phone Number<span class="req" aria-hidden="true">*</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" required inputmode="tel" placeholder="(555) 123-4567" enterkeyhint="next" aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></div>
+          <div class="field"><label for="website">Business Website</label><input type="url" id="website" name="website" autocomplete="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.com" enterkeyhint="next" aria-describedby="website-error"><span class="field-error" id="website-error"></span></div>
+          <div class="field"><label for="location">Business Location<span class="req" aria-hidden="true">*</span></label><span class="hint" id="location-hint">City and state</span><input type="text" id="location" name="location" autocomplete="address-level2" required autocapitalize="words" placeholder="City, State" enterkeyhint="next" aria-describedby="location-error location-hint"><span class="field-error" id="location-error"></span></div>
           <div class="field"><label for="industry">Industry<span class="req" aria-hidden="true">*</span></label><select id="industry" name="industry" required aria-describedby="industry-error"><option value="">Select your industry</option><option value="restaurants-hospitality">Restaurants and Hospitality</option><option value="automotive-dealerships">Automotive and Dealerships</option><option value="real-estate">Real Estate</option><option value="medical-dental">Medical and Dental Practices</option><option value="home-improvement">Home Improvement</option><option value="contractors-home-services">Contractors and Home Services</option><option value="beauty-wellness">Beauty and Wellness</option><option value="retail-ecommerce">Retail and E-Commerce</option><option value="fitness-recreation">Fitness and Recreation</option><option value="professional-services">Professional Services</option><option value="entertainment">Entertainment</option><option value="local-businesses">Local Businesses</option><option value="other">Other</option></select><span class="field-error" id="industry-error"></span></div>
           <fieldset class="field" id="contactMethod-group" aria-describedby="contactMethod-error">
             <legend>Preferred Contact Method<span class="req" aria-hidden="true">*</span></legend>
-            <div class="options"><label class="option" for="contactMethod-phone-call"><input type="radio" id="contactMethod-phone-call" name="contactMethod" value="Phone call"><span>Phone call</span></label><label class="option" for="contactMethod-email"><input type="radio" id="contactMethod-email" name="contactMethod" value="Email"><span>Email</span></label><label class="option" for="contactMethod-text-message"><input type="radio" id="contactMethod-text-message" name="contactMethod" value="Text message"><span>Text message</span></label></div>
+            <div class="options options-seg"><label class="option" for="contactMethod-phone-call"><input type="radio" id="contactMethod-phone-call" name="contactMethod" value="Phone call"><span>Phone call</span></label><label class="option" for="contactMethod-email"><input type="radio" id="contactMethod-email" name="contactMethod" value="Email"><span>Email</span></label><label class="option" for="contactMethod-text-message"><input type="radio" id="contactMethod-text-message" name="contactMethod" value="Text message"><span>Text message</span></label></div>
             <span class="field-error" id="contactMethod-error"></span>
           </fieldset>
           <fieldset class="field full" id="platforms-group">
@@ -101,11 +92,11 @@
           </fieldset>
           <fieldset class="field full" id="goals-group" aria-describedby="goals-error goals-hint">
             <legend>Marketing Goals<span class="req" aria-hidden="true">*</span></legend>
-            <span class="hint" id="goals-hint">Select all that apply.</span>
-            <div class="options"><label class="option" for="goals-increase-brand-awareness"><input type="checkbox" id="goals-increase-brand-awareness" name="goals" value="Increase Brand Awareness"><span>Increase Brand Awareness</span></label><label class="option" for="goals-promote-products-and-services"><input type="checkbox" id="goals-promote-products-and-services" name="goals" value="Promote Products and Services"><span>Promote Products and Services</span></label><label class="option" for="goals-generate-more-leads"><input type="checkbox" id="goals-generate-more-leads" name="goals" value="Generate More Leads"><span>Generate More Leads</span></label><label class="option" for="goals-improve-social-media-presence"><input type="checkbox" id="goals-improve-social-media-presence" name="goals" value="Improve Social Media Presence"><span>Improve Social Media Presence</span></label><label class="option" for="goals-increase-customer-engagement"><input type="checkbox" id="goals-increase-customer-engagement" name="goals" value="Increase Customer Engagement"><span>Increase Customer Engagement</span></label><label class="option" for="goals-create-professional-video-content"><input type="checkbox" id="goals-create-professional-video-content" name="goals" value="Create Professional Video Content"><span>Create Professional Video Content</span></label><label class="option" for="goals-manage-social-media-publishing"><input type="checkbox" id="goals-manage-social-media-publishing" name="goals" value="Manage Social Media Publishing"><span>Manage Social Media Publishing</span></label><label class="option" for="goals-other"><input type="checkbox" id="goals-other" name="goals" value="Other"><span>Other</span></label></div>
+            <span class="hint" id="goals-hint">Tap all that apply.</span>
+            <div class="options options-tiles"><label class="option" for="goals-increase-brand-awareness"><input type="checkbox" id="goals-increase-brand-awareness" name="goals" value="Increase Brand Awareness"><span>Increase Brand Awareness</span></label><label class="option" for="goals-promote-products-and-services"><input type="checkbox" id="goals-promote-products-and-services" name="goals" value="Promote Products and Services"><span>Promote Products and Services</span></label><label class="option" for="goals-generate-more-leads"><input type="checkbox" id="goals-generate-more-leads" name="goals" value="Generate More Leads"><span>Generate More Leads</span></label><label class="option" for="goals-improve-social-media-presence"><input type="checkbox" id="goals-improve-social-media-presence" name="goals" value="Improve Social Media Presence"><span>Improve Social Media Presence</span></label><label class="option" for="goals-increase-customer-engagement"><input type="checkbox" id="goals-increase-customer-engagement" name="goals" value="Increase Customer Engagement"><span>Increase Customer Engagement</span></label><label class="option" for="goals-create-professional-video-content"><input type="checkbox" id="goals-create-professional-video-content" name="goals" value="Create Professional Video Content"><span>Create Professional Video Content</span></label><label class="option" for="goals-manage-social-media-publishing"><input type="checkbox" id="goals-manage-social-media-publishing" name="goals" value="Manage Social Media Publishing"><span>Manage Social Media Publishing</span></label><label class="option" for="goals-other"><input type="checkbox" id="goals-other" name="goals" value="Other"><span>Other</span></label></div>
             <span class="field-error" id="goals-error"></span>
           </fieldset>
-          <div class="field full"><label for="details">Additional Information</label><textarea id="details" name="details" maxlength="3000" aria-describedby="details-error"></textarea><span class="field-error" id="details-error"></span></div>
+          <div class="field full"><label for="details">Additional Information</label><textarea id="details" name="details" maxlength="3000" rows="4" placeholder="Anything that would help us prepare, such as upcoming promotions or events." aria-describedby="details-error"></textarea><span class="field-error" id="details-error"></span></div>
           <div class="hp" aria-hidden="true"><label for="company_fax">Leave this field empty</label><input type="text" id="company_fax" name="company_fax" tabindex="-1" autocomplete="off"></div>
           <div class="field full">
             <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consent-error"><span>I agree that Instant Impact Media Group may contact me by phone, email or text message about my consultation request. Message and data rates may apply. I can opt out at any time. See our <a href="../privacy/">Privacy Policy</a>.<span class="req" aria-hidden="true">*</span></span></label>
@@ -119,6 +110,14 @@
         </div>
       </form>
     </div>
+    <aside class="form-aside" aria-labelledby="expect-h">
+      <h2 class="h3" id="expect-h" style="margin-bottom:16px">What happens next</h2>
+      <ol class="steps-compact" style="grid-template-columns:1fr">
+        <li><span class="n">1</span><div><strong>We review your request</strong><span class="muted small">A marketing representative looks over your business and goals.</span></div></li>
+        <li><span class="n">2</span><div><strong>We reach out</strong><span class="muted small">We contact you using your preferred contact method.</span></div></li>
+        <li><span class="n">3</span><div><strong>Your free consultation</strong><span class="muted small">We talk through your goals and recommend a content plan. Service details and arrangements are discussed here.</span></div></li>
+      </ol>
+    </aside>
   </div>
 </section>
 
@@ -158,5 +157,6 @@
     </div>
   </div>
 </footer>
+
 </body>
 </html>

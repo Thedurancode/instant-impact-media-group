@@ -73,11 +73,11 @@ STREAKS = '<span class="streaks" aria-hidden="true"><i></i><i></i><i></i></span>
 
 def header(root, active):
     items = []
-    for key, label, href in NAV:
+    for i, (key, label, href) in enumerate(NAV):
         cur = ' aria-current="page"' if key == active else ""
-        items.append(f'<li><a href="{root}{href}"{cur}>{e(label)}</a></li>')
+        items.append(f'<li style="--i:{i}"><a href="{root}{href}"{cur}>{e(label)}</a></li>')
     cta_cur = ' aria-current="page"' if active == "consultation" else ""
-    items.append(f'<li class="nav-cta-item"><a class="btn btn-primary" href="{root}consultation/" data-cta="nav-mobile">Free Consultation</a></li>')
+    items.append(f'<li class="nav-cta-item" style="--i:{len(NAV)}"><a class="btn btn-primary btn-lg" href="{root}consultation/" data-cta="nav-mobile">Schedule a Free Consultation</a></li>')
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -142,6 +142,12 @@ def footer(root):
 </footer>"""
 
 
+def sticky_cta(root):
+    return f"""<div class="sticky-cta" data-sticky-cta inert>
+  <a class="btn btn-primary btn-lg" href="{root}consultation/" data-cta="sticky-mobile">Schedule a Free Consultation</a>
+</div>"""
+
+
 def page(path, *, title, description, body, active="", og_image=None, scripts=(), schema=None, robots=None):
     """Write a page. `path` is the folder relative to the site root ('' for home)."""
     depth = 0 if path in ("", "404.html") else path.strip("/").count("/") + 1
@@ -191,7 +197,6 @@ def page(path, *, title, description, body, active="", og_image=None, scripts=()
 </script>
 <script src="{root}js/site-config.js?v={ASSET_VERSION}"></script>
 <script src="{root}js/attribution.js?v={ASSET_VERSION}"></script>
-<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>
 <script src="{root}js/main.js?v={ASSET_VERSION}" defer></script>
 {extra}
 {ld}
@@ -202,6 +207,7 @@ def page(path, *, title, description, body, active="", og_image=None, scripts=()
 {body(root)}
 </main>
 {footer(root)}
+{"" if active == "consultation" else sticky_cta(root)}
 </body>
 </html>
 """
@@ -288,10 +294,17 @@ FAQ = [
 ]
 
 
-def faq_html():
-    items = "".join(
-        f'<details><summary>{e(q)}</summary><div class="answer"><p>{e(a)}</p></div></details>' for q, a in FAQ)
-    return f'<div class="faq">{items}</div>'
+def faq_html(first=5):
+    """First few questions shown, the rest one tap away. Every answer stays in the page (and in FAQ schema)."""
+    def item(q, a):
+        return f'<details><summary>{e(q)}</summary><div class="answer"><p>{e(a)}</p></div></details>'
+    head = "".join(item(q, a) for q, a in FAQ[:first])
+    rest = "".join(item(q, a) for q, a in FAQ[first:])
+    more = ""
+    if rest:
+        more = (f'<details class="faq-more"><summary><span class="when-closed">Show {len(FAQ) - first} more questions</span>'
+                f'<span class="when-open">Show fewer questions</span></summary>{rest}</details>')
+    return f'<div class="faq">{head}{more}</div>'
 
 
 def faq_schema():
@@ -326,7 +339,7 @@ def cta_band(root, heading="Let's Make an Impact.",
 </section>"""
 
 
-def industry_cards(root, heading_level="h3"):
+def industry_cards(root, heading_level="h3", rail=False):
     cards = []
     for ind in CFG["industries"]:
         img = ind["image"]
@@ -334,6 +347,8 @@ def industry_cards(root, heading_level="h3"):
   <img src="{root}{img}-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async">
   <span class="label">{e(ind['name'])}</span>
 </a></li>""")
+    if rail:
+        return f'<ul class="industry-grid industry-rail rail" data-rail>{"".join(cards)}</ul>'
     return f'<ul class="industry-grid">{"".join(cards)}</ul>'
 
 
@@ -354,14 +369,16 @@ def platforms_html():
 def build_home():
     c, p, g = pillar_icons()
     queue = "".join(
-        f'<li class="is-published">{icon(k)}<span>{e(lbl)}</span><span class="state" data-state>Published</span></li>'
-        for k, lbl in PLATFORMS)
-    steps = "".join(f'<li><span class="n">{i}</span><div><strong>{e(t)}</strong></div></li>'
-                    for i, (t, _) in enumerate(STEPS, 1))
+        f'<li style="--i:{i}">{icon(k)}<span class="name">{e(lbl)}</span>'
+        f'<span class="state"><span class="s-sched">Scheduled</span><span class="s-pub">Published</span></span></li>'
+        for i, (k, lbl) in enumerate(PLATFORMS))
+    steps = "".join(
+        f'<li><span class="n" aria-hidden="true">{i}</span><strong><span class="visually-hidden">Step {i}: </span>{e(t)}</strong><p>{e(d)}</p></li>'
+        for i, (t, d) in enumerate(STEPS, 1))
     adv = "".join(f"<li>{STREAKS}<span>{e(a)}</span></li>" for a in ADVANTAGES)
     pub = "".join(f"<li>{e(s)}</li>" for s in PUBLISH_SERVICES)
     svc = "".join(
-        f'<li class="service-row"><a class="service-link" href="{{root}}services/#{sid}"><h3>{e(t)}</h3></a><p>{e(d)}</p></li>'
+        f'<li><a class="service-card" href="{{root}}services/#{sid}"><h3>{e(t)}</h3><p>{e(d)}</p><span class="more">See what\'s included</span></a></li>'
         for sid, t, d, _ in SERVICES)
 
     def body(root):
@@ -376,10 +393,9 @@ def build_home():
   </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <div class="hero-mark" data-reveal>{STREAKS}<span>Video content creation and managed social media publishing</span></div>
-      <h1 class="display" id="hero-h" data-reveal><span>Built for Impact.</span><span class="gold">Driven by Results.</span></h1>
-      <p class="lede" data-reveal>We create, manage and publish professional video content across your social media platforms, so you can focus on running your business.</p>
-      <div class="btn-row" data-reveal>
+      <h1 class="display hero-title" id="hero-h"><span class="line"><span>Built for Impact.</span></span><span class="line gold"><span>Driven by Results.</span></span></h1>
+      <p class="lede hero-lede">We create, manage and publish professional video content across your social media platforms, so you can focus on running your business.</p>
+      <div class="hero-ctas">
         <a class="btn btn-primary btn-lg" href="{root}consultation/" data-cta="hero">Schedule a Free Consultation</a>
         <a class="btn btn-secondary btn-lg" href="{root}work/" data-cta="hero-work">View Our Work</a>
       </div>
@@ -390,8 +406,9 @@ def build_home():
         <video muted loop playsinline preload="none" data-phone-video="{root}assets/video/demo/demo-restaurant-promo.mp4"></video>
       </div></div>
       <div class="queue">
-        <p class="queue-title">This week's reel</p>
+        <p class="queue-title"><span>This week's reel</span><span class="queue-status"><span class="s-sched">Publishing</span><span class="s-pub">Published</span></span></p>
         <ul>{queue}</ul>
+        <span class="queue-bar"></span>
       </div>
     </div>
   </div>
@@ -399,16 +416,16 @@ def build_home():
 <div class="clapper-rule" aria-hidden="true"></div>
 
 <section class="section" aria-labelledby="solution-h">
-  <div class="wrap">
+  <div class="wrap solution-grid">
     <div class="section-head">
       <h2 class="h2" id="solution-h">You Run Your Business. We Handle Your Content.</h2>
       <p class="lede">Instant Impact Media Group provides a complete, managed video marketing solution. From developing creative concepts and producing professional videos to scheduling and publishing content across your social media platforms, we handle the entire process.</p>
     </div>
-    <div class="pillars" data-pillars>
-      <div class="pillar">{c}<h3 class="pillar-word">CREATE</h3><p>Professional, customized promotional videos and branded social media content.</p></div>
-      <div class="pillar">{p}<h3 class="pillar-word">PUBLISH</h3><p>Managed scheduling and publishing across your connected social media platforms.</p></div>
-      <div class="pillar">{g}<h3 class="pillar-word">GROW</h3><p>Strategic content designed to increase brand visibility, encourage engagement and support business growth.</p></div>
-    </div>
+    <ol class="pillars" data-pillars>
+      <li class="pillar">{c}<div><h3 class="pillar-word">CREATE</h3><p>Professional, customized promotional videos and branded social media content.</p></div></li>
+      <li class="pillar">{p}<div><h3 class="pillar-word">PUBLISH</h3><p>Managed scheduling and publishing across your connected social media platforms.</p></div></li>
+      <li class="pillar">{g}<div><h3 class="pillar-word">GROW</h3><p>Strategic content designed to increase brand visibility, encourage engagement and support business growth.</p></div></li>
+    </ol>
   </div>
 </section>
 
@@ -416,15 +433,14 @@ def build_home():
   <div class="wrap publish-grid">
     <div>
       <h2 class="h2" id="everywhere-h">Your Business. Everywhere.</h2>
-      <p class="kicker" style="margin-top:18px">We Create It. We Manage It. We Publish It.</p>
+      <p class="kicker">We Create It. We Manage It. We Publish It.</p>
       <p class="lede">Our team handles the entire content publishing process, helping your business maintain a consistent and professional presence across its social media channels.</p>
-      <div class="mt-l">{platforms_html()}</div>
+      {platforms_html()}
     </div>
     <div>
-      <h3 class="h3" style="margin-bottom:14px">What we handle for you</h3>
-      <ul class="check-list">{pub}</ul>
+      <h3 class="h3 handle-h">What we handle for you</h3>
+      <ul class="handle-chips">{pub}</ul>
       <p class="fineprint">Publishing is subject to supported platform integrations, account permissions and client authorization.</p>
-      <div class="btn-row mt-l"><a class="btn btn-primary" href="{root}consultation/" data-cta="publishing">Schedule a Free Consultation</a></div>
     </div>
   </div>
 </section>
@@ -435,8 +451,7 @@ def build_home():
       <h2 class="h2" id="services-h">Our Services</h2>
       <p class="lede">Everything your business needs to show up on social media with professional video, from the first idea to the published post.</p>
     </div>
-    <ul class="service-list">{svc.replace('{root}', root)}</ul>
-    <div class="btn-row mt-l"><a class="btn btn-secondary" href="{root}services/">Explore Our Services</a></div>
+    <ul class="service-cards rail" data-rail>{svc.replace('{root}', root)}<li><a class="service-card is-cta" href="{root}consultation/" data-cta="services-card"><h3>Not sure where to start?</h3><p>Tell us about your business and we will recommend the right mix of services.</p><span class="more">Schedule a Free Consultation</span></a></li></ul>
   </div>
 </section>
 
@@ -446,7 +461,8 @@ def build_home():
       <h2 class="h2" id="industries-h">Industries We Serve</h2>
       <p class="lede">Content built around how your customers choose, whatever your business.</p>
     </div>
-    {industry_cards(root)}
+    {industry_cards(root, rail=True)}
+    <div class="btn-row mt-l"><a class="btn btn-secondary" href="{root}industries/">All Industries</a></div>
   </div>
 </section>
 
@@ -456,7 +472,7 @@ def build_home():
       <h2 class="h2" id="work-h">See What Impact Looks Like.</h2>
       <p class="lede">Vertical, square and landscape content made for the platforms your customers use. The pieces below are demonstration examples of the types of content we create.</p>
     </div>
-    <ul class="portfolio-grid" data-portfolio-teaser data-limit="3"></ul>
+    <ul class="portfolio-grid portfolio-rail rail" data-portfolio-teaser data-limit="6" data-rail></ul>
     <div class="btn-row mt-l"><a class="btn btn-secondary" href="{root}work/" data-cta="home-work">View Our Work</a></div>
   </div>
 </section>
@@ -467,7 +483,7 @@ def build_home():
       <h2 class="h2" id="how-h">How It Works</h2>
       <p class="lede">A complete managed process, from your first conversation to published content and ongoing refinement. Nothing is published without your approval.</p>
     </div>
-    <ol class="steps-compact">{steps}</ol>
+    <ol class="steps-rail rail" data-rail>{steps}</ol>
     <div class="btn-row mt-l"><a class="btn btn-secondary" href="{root}how-it-works/">See the Full Process</a></div>
   </div>
 </section>
@@ -554,6 +570,7 @@ def page_hero(root, h1, lede, crumbs=None, image=None, image_alt="", ctas=True, 
 
 def build_services():
     def body(root):
+        jump = "".join(f'<li><a class="chip" href="#{sid}">{e(t)}</a></li>' for sid, t, _, _ in SERVICES)
         blocks = []
         for i, (sid, t, d, bullets) in enumerate(SERVICES):
             lis = "".join(f"<li>{e(b)}</li>" for b in bullets)
@@ -569,6 +586,9 @@ def build_services():
                 blocks.append(f'<div class="inline-cta"><p>Not sure which services fit your business?</p><a class="btn btn-primary" href="{root}consultation/" data-cta="services-inline">Schedule a Free Consultation</a></div>')
         return f"""
 {page_hero(root, "Video content, created and published for you.", "From promotional videos to managed social media publishing, every service is customized to your business and handled by our team. Services and arrangements are tailored to each business during your free consultation.")}
+<nav class="jump-nav" aria-label="Services on this page">
+  <div class="wrap"><ul class="jump-chips">{jump}</ul></div>
+</nav>
 <section class="section-tight" aria-label="Service details">
   <div class="wrap">
     {''.join(blocks)}
@@ -609,7 +629,7 @@ def build_work():
     <div class="filters">
       <div>
         <p class="group-label" id="cat-label" style="margin:0 0 10px">Filter by category</p>
-        <div class="filter-chips" role="group" aria-labelledby="cat-label">{''.join(chips)}</div>
+        <div class="filter-chips" role="group" aria-labelledby="cat-label" data-chip-scroller>{''.join(chips)}</div>
       </div>
       <div class="select-wrap">
         <label for="industry-filter">Filter by industry</label>
@@ -681,7 +701,7 @@ def build_industry(ind):
       <h2 class="h2" id="offer-h">How we help {e(name.lower())} businesses</h2>
       <p class="lede">We create the content, manage the calendar and publish approved posts to your authorized social media accounts.</p>
     </div>
-    <div class="offer-grid">{offers}</div>
+    <div class="offer-grid rail" data-rail>{offers}</div>
   </div>
 </section>
 <section class="section" aria-labelledby="types-h">
@@ -699,7 +719,7 @@ def build_industry(ind):
       <h2 class="h2" id="examples-h">Portfolio examples</h2>
       <p class="lede">Demonstration examples of content for this industry and similar businesses. These are not actual client projects.</p>
     </div>
-    <ul class="portfolio-grid" data-portfolio-teaser data-industry="{slug}" data-limit="3"></ul>
+    <ul class="portfolio-grid portfolio-rail rail" data-portfolio-teaser data-industry="{slug}" data-limit="3" data-rail></ul>
     <div class="btn-row mt-l">
       <a class="btn btn-primary" href="{root}consultation/?industry={slug}" data-cta="industry">Schedule a Free Consultation</a>
       <a class="btn btn-secondary" href="{root}work/?industry={slug}">View Our Work</a>
@@ -800,12 +820,14 @@ def build_consultation():
 
         def options(name, values, kind="checkbox"):
             out = []
+            # each option is a large tappable chip; the native input stays for keyboard and screen readers
             for v in values:
                 vid = name + "-" + re.sub(r"[^a-z0-9]+", "-", v.lower()).strip("-")
                 out.append(f'<label class="option" for="{vid}"><input type="{kind}" id="{vid}" name="{name}" value="{e(v)}"><span>{e(v)}</span></label>')
             return "".join(out)
 
         def field(fid, label, type_="text", req=True, auto="", extra="", hint="", full=False):
+            extra += ' enterkeyhint="next"'
             star = '<span class="req" aria-hidden="true">*</span>' if req else ""
             r = " required" if req else ""
             h = f'<span class="hint" id="{fid}-hint">{e(hint)}</span>' if hint else ""
@@ -824,29 +846,21 @@ def build_consultation():
 </section>
 <section class="section-tight">
   <div class="wrap form-shell">
-    <aside class="form-aside" aria-labelledby="expect-h">
-      <h2 class="h3" id="expect-h" style="margin-bottom:16px">What happens next</h2>
-      <ol class="steps-compact" style="grid-template-columns:1fr">
-        <li><span class="n">1</span><div><strong>We review your request</strong><span class="muted small">A marketing representative looks over your business and goals.</span></div></li>
-        <li><span class="n">2</span><div><strong>We reach out</strong><span class="muted small">We contact you using your preferred contact method.</span></div></li>
-        <li><span class="n">3</span><div><strong>Your free consultation</strong><span class="muted small">We talk through your goals and recommend a content plan. Service details and arrangements are discussed here.</span></div></li>
-      </ol>
-    </aside>
     <div class="form-card">
       <div data-form-status></div>
       <form id="consultation-form" novalidate>
         <div class="form-grid">
-          {field("firstName", "First Name", auto="given-name")}
-          {field("lastName", "Last Name", auto="family-name")}
-          {field("businessName", "Business Name", auto="organization", full=True)}
-          {field("email", "Business Email", type_="email", auto="email", extra=' inputmode="email"')}
-          {field("phone", "Phone Number", type_="tel", auto="tel", extra=' inputmode="tel"')}
-          {field("website", "Business Website", type_="url", req=False, auto="url", extra=' inputmode="url" placeholder="yourbusiness.com"')}
-          {field("location", "Business Location", auto="address-level2", hint="City and state", extra=' placeholder="City, State"')}
+          {field("firstName", "First Name", auto="given-name", extra=' autocapitalize="words" spellcheck="false"')}
+          {field("lastName", "Last Name", auto="family-name", extra=' autocapitalize="words" spellcheck="false"')}
+          {field("businessName", "Business Name", auto="organization", full=True, extra=' autocapitalize="words"')}
+          {field("email", "Business Email", type_="email", auto="email", extra=' inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@yourbusiness.com"')}
+          {field("phone", "Phone Number", type_="tel", auto="tel", extra=' inputmode="tel" placeholder="(555) 123-4567"')}
+          {field("website", "Business Website", type_="url", req=False, auto="url", extra=' inputmode="url" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.com"')}
+          {field("location", "Business Location", auto="address-level2", hint="City and state", extra=' autocapitalize="words" placeholder="City, State"')}
           <div class="field"><label for="industry">Industry<span class="req" aria-hidden="true">*</span></label><select id="industry" name="industry" required aria-describedby="industry-error">{ind_opts}</select><span class="field-error" id="industry-error"></span></div>
           <fieldset class="field" id="contactMethod-group" aria-describedby="contactMethod-error">
             <legend>Preferred Contact Method<span class="req" aria-hidden="true">*</span></legend>
-            <div class="options">{options("contactMethod", ["Phone call", "Email", "Text message"], "radio")}</div>
+            <div class="options options-seg">{options("contactMethod", ["Phone call", "Email", "Text message"], "radio")}</div>
             <span class="field-error" id="contactMethod-error"></span>
           </fieldset>
           <fieldset class="field full" id="platforms-group">
@@ -855,11 +869,11 @@ def build_consultation():
           </fieldset>
           <fieldset class="field full" id="goals-group" aria-describedby="goals-error goals-hint">
             <legend>Marketing Goals<span class="req" aria-hidden="true">*</span></legend>
-            <span class="hint" id="goals-hint">Select all that apply.</span>
-            <div class="options">{options("goals", GOALS)}</div>
+            <span class="hint" id="goals-hint">Tap all that apply.</span>
+            <div class="options options-tiles">{options("goals", GOALS)}</div>
             <span class="field-error" id="goals-error"></span>
           </fieldset>
-          <div class="field full"><label for="details">Additional Information</label><textarea id="details" name="details" maxlength="3000" aria-describedby="details-error"></textarea><span class="field-error" id="details-error"></span></div>
+          <div class="field full"><label for="details">Additional Information</label><textarea id="details" name="details" maxlength="3000" rows="4" placeholder="Anything that would help us prepare, such as upcoming promotions or events." aria-describedby="details-error"></textarea><span class="field-error" id="details-error"></span></div>
           <div class="hp" aria-hidden="true"><label for="company_fax">Leave this field empty</label><input type="text" id="company_fax" name="company_fax" tabindex="-1" autocomplete="off"></div>
           <div class="field full">
             <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consent-error"><span>I agree that Instant Impact Media Group may contact me by phone, email or text message about my consultation request. Message and data rates may apply. I can opt out at any time. See our <a href="{root}privacy/">Privacy Policy</a>.<span class="req" aria-hidden="true">*</span></span></label>
@@ -873,6 +887,14 @@ def build_consultation():
         </div>
       </form>
     </div>
+    <aside class="form-aside" aria-labelledby="expect-h">
+      <h2 class="h3" id="expect-h" style="margin-bottom:16px">What happens next</h2>
+      <ol class="steps-compact" style="grid-template-columns:1fr">
+        <li><span class="n">1</span><div><strong>We review your request</strong><span class="muted small">A marketing representative looks over your business and goals.</span></div></li>
+        <li><span class="n">2</span><div><strong>We reach out</strong><span class="muted small">We contact you using your preferred contact method.</span></div></li>
+        <li><span class="n">3</span><div><strong>Your free consultation</strong><span class="muted small">We talk through your goals and recommend a content plan. Service details and arrangements are discussed here.</span></div></li>
+      </ol>
+    </aside>
   </div>
 </section>
 """

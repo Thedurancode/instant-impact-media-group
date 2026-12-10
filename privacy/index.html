@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="../css/site.css?v=bbd015c32d">
+<link rel="stylesheet" href="../css/site.css?v=f16aa868fc">
 <script>
   (function () {
     var d = document.documentElement;
@@ -33,10 +33,9 @@
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
   })();
 </script>
-<script src="../js/site-config.js?v=bbd015c32d"></script>
-<script src="../js/attribution.js?v=bbd015c32d"></script>
-<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>
-<script src="../js/main.js?v=bbd015c32d" defer></script>
+<script src="../js/site-config.js?v=f16aa868fc"></script>
+<script src="../js/attribution.js?v=f16aa868fc"></script>
+<script src="../js/main.js?v=f16aa868fc" defer></script>
 
 </head>
 <body>
@@ -48,7 +47,7 @@
     </a>
     <nav class="primary-nav" id="primary-nav" aria-label="Main">
       <ul class="nav-list">
-        <li><a href="../">Home</a></li><li><a href="../services/">Our Services</a></li><li><a href="../work/">Our Work</a></li><li><a href="../industries/">Industries</a></li><li><a href="../how-it-works/">How It Works</a></li><li><a href="../about/">About Us</a></li><li class="nav-cta-item"><a class="btn btn-primary" href="../consultation/" data-cta="nav-mobile">Free Consultation</a></li>
+        <li style="--i:0"><a href="../">Home</a></li><li style="--i:1"><a href="../services/">Our Services</a></li><li style="--i:2"><a href="../work/">Our Work</a></li><li style="--i:3"><a href="../industries/">Industries</a></li><li style="--i:4"><a href="../how-it-works/">How It Works</a></li><li style="--i:5"><a href="../about/">About Us</a></li><li class="nav-cta-item" style="--i:6"><a class="btn btn-primary btn-lg" href="../consultation/" data-cta="nav-mobile">Schedule a Free Consultation</a></li>
       </ul>
     </nav>
     <a class="btn btn-primary header-cta" href="../consultation/" data-cta="header">Free Consultation</a>
@@ -138,5 +137,8 @@
     </div>
   </div>
 </footer>
+<div class="sticky-cta" data-sticky-cta inert>
+  <a class="btn btn-primary btn-lg" href="../consultation/" data-cta="sticky-mobile">Schedule a Free Consultation</a>
+</div>
 </body>
 </html>

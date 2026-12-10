@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="../../css/site.css?v=bbd015c32d">
+<link rel="stylesheet" href="../../css/site.css?v=f16aa868fc">
 <script>
   (function () {
     var d = document.documentElement;
@@ -33,11 +33,10 @@
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
   })();
 </script>
-<script src="../../js/site-config.js?v=bbd015c32d"></script>
-<script src="../../js/attribution.js?v=bbd015c32d"></script>
-<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>
-<script src="../../js/main.js?v=bbd015c32d" defer></script>
-<script src="../../js/portfolio.js?v=bbd015c32d" defer></script>
+<script src="../../js/site-config.js?v=f16aa868fc"></script>
+<script src="../../js/attribution.js?v=f16aa868fc"></script>
+<script src="../../js/main.js?v=f16aa868fc" defer></script>
+<script src="../../js/portfolio.js?v=f16aa868fc" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thedurancode.github.io/instant-impact-media-group/#org","name":"Instant Impact Media Group","url":"https://thedurancode.github.io/instant-impact-media-group/","logo":"https://thedurancode.github.io/instant-impact-media-group/assets/brand/logo-960.png","slogan":"Built for Impact. Driven by Results.","parentOrganization":{"@type":"Organization","name":"Motion Core Labs LLC"}},{"@type":"Service","name":"Video marketing for Automotive and Dealerships","serviceType":"Video content creation and social media publishing","audience":{"@type":"BusinessAudience","name":"Automotive and Dealerships"},"provider":{"@id":"https://thedurancode.github.io/instant-impact-media-group/#org"},"url":"https://thedurancode.github.io/instant-impact-media-group/industries/automotive-dealerships/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thedurancode.github.io/instant-impact-media-group/"},{"@type":"ListItem","position":2,"name":"Industries","item":"https://thedurancode.github.io/instant-impact-media-group/industries/"},{"@type":"ListItem","position":3,"name":"Automotive and Dealerships","item":"https://thedurancode.github.io/instant-impact-media-group/industries/automotive-dealerships/"}]}]}</script>
 </head>
 <body>
@@ -49,7 +48,7 @@
     </a>
     <nav class="primary-nav" id="primary-nav" aria-label="Main">
       <ul class="nav-list">
-        <li><a href="../../">Home</a></li><li><a href="../../services/">Our Services</a></li><li><a href="../../work/">Our Work</a></li><li><a href="../../industries/" aria-current="page">Industries</a></li><li><a href="../../how-it-works/">How It Works</a></li><li><a href="../../about/">About Us</a></li><li class="nav-cta-item"><a class="btn btn-primary" href="../../consultation/" data-cta="nav-mobile">Free Consultation</a></li>
+        <li style="--i:0"><a href="../../">Home</a></li><li style="--i:1"><a href="../../services/">Our Services</a></li><li style="--i:2"><a href="../../work/">Our Work</a></li><li style="--i:3"><a href="../../industries/" aria-current="page">Industries</a></li><li style="--i:4"><a href="../../how-it-works/">How It Works</a></li><li style="--i:5"><a href="../../about/">About Us</a></li><li class="nav-cta-item" style="--i:6"><a class="btn btn-primary btn-lg" href="../../consultation/" data-cta="nav-mobile">Schedule a Free Consultation</a></li>
       </ul>
     </nav>
     <a class="btn btn-primary header-cta" href="../../consultation/" data-cta="header">Free Consultation</a>
@@ -91,7 +90,7 @@
       <h2 class="h2" id="offer-h">How we help automotive and dealerships businesses</h2>
       <p class="lede">We create the content, manage the calendar and publish approved posts to your authorized social media accounts.</p>
     </div>
-    <div class="offer-grid"><div class="offer"><h3>Vehicle spotlight videos</h3><p>Walkaround-style content that highlights features, trims and new arrivals.</p></div><div class="offer"><h3>Service department promotions</h3><p>Seasonal service, maintenance reminders and service-lane promotions.</p></div><div class="offer"><h3>Dealership brand content</h3><p>Videos that introduce your team, your facility and what makes buying from you different.</p></div></div>
+    <div class="offer-grid rail" data-rail><div class="offer"><h3>Vehicle spotlight videos</h3><p>Walkaround-style content that highlights features, trims and new arrivals.</p></div><div class="offer"><h3>Service department promotions</h3><p>Seasonal service, maintenance reminders and service-lane promotions.</p></div><div class="offer"><h3>Dealership brand content</h3><p>Videos that introduce your team, your facility and what makes buying from you different.</p></div></div>
   </div>
 </section>
 <section class="section" aria-labelledby="types-h">
@@ -109,7 +108,7 @@
       <h2 class="h2" id="examples-h">Portfolio examples</h2>
       <p class="lede">Demonstration examples of content for this industry and similar businesses. These are not actual client projects.</p>
     </div>
-    <ul class="portfolio-grid" data-portfolio-teaser data-industry="automotive-dealerships" data-limit="3"></ul>
+    <ul class="portfolio-grid portfolio-rail rail" data-portfolio-teaser data-industry="automotive-dealerships" data-limit="3" data-rail></ul>
     <div class="btn-row mt-l">
       <a class="btn btn-primary" href="../../consultation/?industry=automotive-dealerships" data-cta="industry">Schedule a Free Consultation</a>
       <a class="btn btn-secondary" href="../../work/?industry=automotive-dealerships">View Our Work</a>
@@ -165,5 +164,8 @@
     </div>
   </div>
 </footer>
+<div class="sticky-cta" data-sticky-cta inert>
+  <a class="btn btn-primary btn-lg" href="../../consultation/" data-cta="sticky-mobile">Schedule a Free Consultation</a>
+</div>
 </body>
 </html>

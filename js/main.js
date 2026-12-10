@@ -77,9 +77,13 @@
       toggle.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
       document.body.classList.toggle('nav-open', open);
+      if (window.IIMG.renderStickyCta) window.IIMG.renderStickyCta();
+      var mainEl = document.getElementById('main');
+      var foot = document.querySelector('.site-footer');
+      [mainEl, foot].forEach(function (n) { if (n) { if (open) n.setAttribute('inert', ''); else n.removeAttribute('inert'); } });
       if (open) {
         var first = nav.querySelector('a');
-        if (first) first.focus();
+        if (first) first.focus({ preventScroll: true });
       } else if (returnFocus) {
         toggle.focus();
       }
@@ -90,11 +94,13 @@
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') setOpen(false, true);
     });
-    nav.addEventListener('keydown', function (ev) {
+    document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Tab' || !mq.matches || toggle.getAttribute('aria-expanded') !== 'true') return;
       var links = nav.querySelectorAll('a');
-      var last = links[links.length - 1];
+      var first = links[0], last = links[links.length - 1];
       if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); toggle.focus(); }
+      else if (ev.shiftKey && document.activeElement === toggle) { ev.preventDefault(); last.focus(); }
+      else if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); toggle.focus(); }
     });
     nav.addEventListener('click', function (ev) {
       if (ev.target.closest('a')) setOpen(false);
@@ -155,59 +161,75 @@
     }
   });
 
-  /* ---------------- Motion: a few deliberate moments ---------------- */
-  function withMotion(fn) {
-    if (reduceMotion) return;
-    if (window.Motion) { fn(window.Motion); return; }
-    var tries = 0;
-    var t = setInterval(function () {
-      tries += 1;
-      if (window.Motion) { clearInterval(t); fn(window.Motion); }
-      else if (tries > 40) { clearInterval(t); document.documentElement.classList.add('motion-failed'); }
-    }, 50);
+  /* ---------------- Pillar icons draw in once (CSS transition) ---------------- */
+  var pillars = document.querySelector('[data-pillars]');
+  if (pillars && !reduceMotion && 'IntersectionObserver' in window) {
+    pillars.classList.add('will-draw');
+    var pio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { pillars.classList.add('is-drawn'); pio.disconnect(); }
+      });
+    }, { threshold: 0.3 });
+    pio.observe(pillars);
   }
 
-  withMotion(function (M) {
-    var animate = M.animate;
-    var stagger = M.stagger;
-    var inView = M.inView;
-
-    // 1. Hero entrance
-    var reveal = document.querySelectorAll('.hero [data-reveal]');
-    if (reveal.length) {
-      animate(reveal, { opacity: [0, 1], transform: ['translateY(18px)', 'translateY(0)'] },
-        { duration: 0.7, delay: stagger(0.09), easing: [0.2, 0.7, 0.2, 1] });
+  /* ---------------- Swipe rails: a thin progress meter under each ---------------- */
+  function initRail(rail) {
+    if (rail._meter) return;
+    var meter = document.createElement('div');
+    meter.className = 'rail-meter';
+    meter.setAttribute('aria-hidden', 'true');
+    meter.appendChild(document.createElement('i'));
+    rail.parentNode.insertBefore(meter, rail.nextSibling);
+    rail._meter = meter;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var max = rail.scrollWidth - rail.clientWidth;
+      var size = rail.scrollWidth ? rail.clientWidth / rail.scrollWidth : 1;
+      meter.style.visibility = max > 4 ? 'visible' : 'hidden';
+      var w = meter.clientWidth;
+      meter.style.setProperty('--rail-size', (size * 100).toFixed(2) + '%');
+      meter.style.setProperty('--rail-x', (max > 0 ? (rail.scrollLeft / max) * (w - w * size) : 0).toFixed(1) + 'px');
     }
+    rail.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(rail);
+    if ('MutationObserver' in window) new MutationObserver(update).observe(rail, { childList: true });
+    update();
+  }
+  document.querySelectorAll('[data-rail]').forEach(initRail);
 
-    // 2. Publishing queue: rows flip from Scheduled to Published, one platform at a time.
-    var rows = document.querySelectorAll('.queue li');
-    if (rows.length && window.matchMedia('(min-width: 1000px)').matches) {
-      rows.forEach(function (li) {
-        li.classList.remove('is-published');
-        li.querySelector('[data-state]').textContent = 'Scheduled';
+  /* ---------------- Sticky consultation bar (phones) ----------------
+     Appears once the page's opening section has scrolled away; steps aside whenever a
+     consultation call to action, the footer or a form is already on screen. */
+  var bar = document.querySelector('[data-sticky-cta]');
+  if (bar && 'IntersectionObserver' in window) {
+    var heroEl = document.querySelector('main > section');
+    var heroGone = false;
+    var blockers = new Set();
+    function render() {
+      var show = heroGone && blockers.size === 0 && !document.body.classList.contains('nav-open');
+      bar.classList.toggle('is-visible', show);
+      if (show) bar.removeAttribute('inert'); else bar.setAttribute('inert', '');
+    }
+    if (heroEl) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { heroGone = !en.isIntersecting; });
+        render();
+      }, { rootMargin: '-35% 0px 0px 0px' }).observe(heroEl);
+    } else { heroGone = true; }
+    var bio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) blockers.add(en.target); else blockers.delete(en.target);
       });
-      animate('.console', { opacity: [0, 1], transform: ['translateY(24px)', 'translateY(0)'] }, { duration: 0.8, delay: 0.25 });
-      rows.forEach(function (li, i) {
-        setTimeout(function () {
-          li.classList.add('is-published');
-          li.querySelector('[data-state]').textContent = 'Published';
-          animate(li, { backgroundColor: ['rgba(245,184,46,0.16)', 'rgba(245,184,46,0)'] }, { duration: 0.9 });
-        }, 1300 + i * 420);
-      });
-    }
-
-    // 3. Pillar icons draw in when the section scrolls into view (CSS transition).
-    var pillars = document.querySelector('[data-pillars]');
-    if (pillars && 'IntersectionObserver' in window) {
-      pillars.classList.add('will-draw');
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { pillars.classList.add('is-drawn'); io.disconnect(); }
-        });
-      }, { threshold: 0.3 });
-      io.observe(pillars);
-    }
-  });
+      render();
+    });
+    document.querySelectorAll('.cta-band, .site-footer, form, .inline-cta').forEach(function (n) { bio.observe(n); });
+    window.IIMG.renderStickyCta = render;
+  }
 
   /* Prefill industry on the consultation form when arriving from an industry page */
   window.IIMG.param = function (name) {

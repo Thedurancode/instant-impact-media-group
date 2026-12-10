@@ -153,6 +153,7 @@
       var byFormat = {};
       ITEMS.forEach(function (i) { if (!byFormat[i.format]) byFormat[i.format] = i; });
       picks = ['vertical', 'landscape', 'square'].map(function (f) { return byFormat[f]; }).filter(Boolean);
+      ITEMS.forEach(function (i) { if (picks.length < limit && picks.indexOf(i) === -1) picks.push(i); });
     }
     picks.slice(0, limit).forEach(function (i) { list.appendChild(card(i)); });
     if (!picks.length) list.appendChild(el('li', { 'class': 'empty-state', text: 'Portfolio examples are coming soon.' }));

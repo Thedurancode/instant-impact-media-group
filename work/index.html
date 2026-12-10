@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="../css/site.css?v=bbd015c32d">
+<link rel="stylesheet" href="../css/site.css?v=f16aa868fc">
 <script>
   (function () {
     var d = document.documentElement;
@@ -33,11 +33,10 @@
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
   })();
 </script>
-<script src="../js/site-config.js?v=bbd015c32d"></script>
-<script src="../js/attribution.js?v=bbd015c32d"></script>
-<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>
-<script src="../js/main.js?v=bbd015c32d" defer></script>
-<script src="../js/portfolio.js?v=bbd015c32d" defer></script>
+<script src="../js/site-config.js?v=f16aa868fc"></script>
+<script src="../js/attribution.js?v=f16aa868fc"></script>
+<script src="../js/main.js?v=f16aa868fc" defer></script>
+<script src="../js/portfolio.js?v=f16aa868fc" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thedurancode.github.io/instant-impact-media-group/#org","name":"Instant Impact Media Group","url":"https://thedurancode.github.io/instant-impact-media-group/","logo":"https://thedurancode.github.io/instant-impact-media-group/assets/brand/logo-960.png","slogan":"Built for Impact. Driven by Results.","parentOrganization":{"@type":"Organization","name":"Motion Core Labs LLC"}}]}</script>
 </head>
 <body>
@@ -49,7 +48,7 @@
     </a>
     <nav class="primary-nav" id="primary-nav" aria-label="Main">
       <ul class="nav-list">
-        <li><a href="../">Home</a></li><li><a href="../services/">Our Services</a></li><li><a href="../work/" aria-current="page">Our Work</a></li><li><a href="../industries/">Industries</a></li><li><a href="../how-it-works/">How It Works</a></li><li><a href="../about/">About Us</a></li><li class="nav-cta-item"><a class="btn btn-primary" href="../consultation/" data-cta="nav-mobile">Free Consultation</a></li>
+        <li style="--i:0"><a href="../">Home</a></li><li style="--i:1"><a href="../services/">Our Services</a></li><li style="--i:2"><a href="../work/" aria-current="page">Our Work</a></li><li style="--i:3"><a href="../industries/">Industries</a></li><li style="--i:4"><a href="../how-it-works/">How It Works</a></li><li style="--i:5"><a href="../about/">About Us</a></li><li class="nav-cta-item" style="--i:6"><a class="btn btn-primary btn-lg" href="../consultation/" data-cta="nav-mobile">Schedule a Free Consultation</a></li>
       </ul>
     </nav>
     <a class="btn btn-primary header-cta" href="../consultation/" data-cta="header">Free Consultation</a>
@@ -77,7 +76,7 @@
     <div class="filters">
       <div>
         <p class="group-label" id="cat-label" style="margin:0 0 10px">Filter by category</p>
-        <div class="filter-chips" role="group" aria-labelledby="cat-label"><button class="chip" type="button" data-filter-cat="all" aria-pressed="true">All Videos</button><button class="chip" type="button" data-filter-cat="business-promotions" aria-pressed="false">Business Promotions</button><button class="chip" type="button" data-filter-cat="product-ads" aria-pressed="false">Product Advertisements</button><button class="chip" type="button" data-filter-cat="social-reels" aria-pressed="false">Social Media Reels</button><button class="chip" type="button" data-filter-cat="explainers" aria-pressed="false">Explainer Videos</button><button class="chip" type="button" data-filter-cat="seasonal" aria-pressed="false">Seasonal Campaigns</button><button class="chip" type="button" data-filter-cat="brand-storytelling" aria-pressed="false">Brand Storytelling</button><button class="chip" type="button" data-filter-cat="industry-specific" aria-pressed="false">Industry-Specific Content</button></div>
+        <div class="filter-chips" role="group" aria-labelledby="cat-label" data-chip-scroller><button class="chip" type="button" data-filter-cat="all" aria-pressed="true">All Videos</button><button class="chip" type="button" data-filter-cat="business-promotions" aria-pressed="false">Business Promotions</button><button class="chip" type="button" data-filter-cat="product-ads" aria-pressed="false">Product Advertisements</button><button class="chip" type="button" data-filter-cat="social-reels" aria-pressed="false">Social Media Reels</button><button class="chip" type="button" data-filter-cat="explainers" aria-pressed="false">Explainer Videos</button><button class="chip" type="button" data-filter-cat="seasonal" aria-pressed="false">Seasonal Campaigns</button><button class="chip" type="button" data-filter-cat="brand-storytelling" aria-pressed="false">Brand Storytelling</button><button class="chip" type="button" data-filter-cat="industry-specific" aria-pressed="false">Industry-Specific Content</button></div>
       </div>
       <div class="select-wrap">
         <label for="industry-filter">Filter by industry</label>
@@ -138,5 +137,8 @@
     </div>
   </div>
 </footer>
+<div class="sticky-cta" data-sticky-cta inert>
+  <a class="btn btn-primary btn-lg" href="../consultation/" data-cta="sticky-mobile">Schedule a Free Consultation</a>
+</div>
 </body>
 </html>
