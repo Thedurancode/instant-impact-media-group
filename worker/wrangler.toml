@@ -1,0 +1,25 @@
+# Cloudflare Worker for consultation requests. See README.md before deploying.
+name = "iimg-leads"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+# Origins allowed to submit the form (comma-separated, no trailing slash).
+ALLOWED_ORIGINS = "https://thedurancode.github.io"
+RATE_LIMIT_PER_HOUR = "5"
+# NOTIFY_FROM = "Instant Impact Leads <leads@your-domain.com>"   # sender verified in Resend
+# NOTIFY_TO = "sales@your-domain.com"                             # comma-separated
+
+[[d1_databases]]
+binding = "DB"
+database_name = "iimg-leads"
+# Paste the id printed by `npx wrangler d1 create iimg-leads`:
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Secrets (never put these in this file). Set with `npx wrangler secret put NAME`:
+#   IP_HASH_SALT          required, any long random string
+#   TURNSTILE_SECRET      optional, enables bot verification (pair with form.turnstileSiteKey in js/site-config.js)
+#   RESEND_API_KEY        optional, email notifications
+#   NOTIFY_WEBHOOK_URL    optional, CRM / Zapier / Make webhook
+#   NOTIFY_WEBHOOK_SECRET optional, HMAC signature for the webhook
+#   ADMIN_TOKEN           optional, enables GET /api/leads export
