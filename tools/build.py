@@ -137,37 +137,25 @@ def footer(root):
         for k, lbl in PLATFORMS)
     year = datetime.date.today().year
     return f"""<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <img src="{root}assets/brand/logo-960.png" width="960" height="480" alt="{e(NAME)}" loading="lazy">
-        <p class="company">Instant Impact Media Group</p>
-        <p class="tagline">Built for Impact. Driven by Results.</p>
-        <p>A Motion Core Labs LLC Company.</p>
-        <p>Powered by Instant Video Studio.</p>
-      </div>
-      <nav aria-label="Quick links">
-        <h2>Quick Links</h2>
-        <ul class="footer-links">{quick}</ul>
-      </nav>
-      <nav aria-label="Company links">
-        <h2>Company</h2>
-        <ul class="footer-links">
-          <li data-link="careers" hidden><a>Careers and Sales Opportunities</a></li>
-          <li data-link="clientLogin" hidden><a>Client Login</a></li>
-          <li data-link="salesRepLogin" hidden><a>Sales Representative Login</a></li>
-          <li><a href="{root}privacy/">Privacy Policy</a></li>
-          <li><a href="{root}terms/">Terms of Service</a></li>
-        </ul>
-      </nav>
-      <div data-config-block="social" hidden>
-        <h2>Follow Us</h2>
-        <ul class="social-links">{social}</ul>
-      </div>
+  <div class="wrap footer-center">
+    <a class="footer-logo" href="{root}" aria-label="{e(NAME)}, home"><img src="{root}assets/brand/logo-960.png" width="960" height="480" alt="{e(NAME)}" loading="lazy"></a>
+    <p class="tagline">Built for Impact. Driven by Results.</p>
+    <nav aria-label="Quick links">
+      <ul class="footer-nav">{quick}</ul>
+    </nav>
+    <div data-config-block="social" hidden>
+      <ul class="social-links" aria-label="Follow us">{social}</ul>
     </div>
     <div class="footer-bottom">
-      <p>&copy; {year} Instant Impact Media Group, a division of Motion Core Labs LLC. All rights reserved.</p>
-      <p>CREATE. PUBLISH. GROW.</p>
+      <ul class="footer-legal" aria-label="Company links">
+        <li data-link="careers" hidden><a>Careers and Sales Opportunities</a></li>
+        <li data-link="clientLogin" hidden><a>Client Login</a></li>
+        <li data-link="salesRepLogin" hidden><a>Sales Representative Login</a></li>
+        <li><a href="{root}privacy/">Privacy Policy</a></li>
+        <li><a href="{root}terms/">Terms of Service</a></li>
+      </ul>
+      <p>&copy; {year} Instant Impact Media Group<br>A Motion Core Labs LLC Company</p>
+      <p class="motto">CREATE. PUBLISH. GROW.</p>
     </div>
   </div>
 </footer>"""
