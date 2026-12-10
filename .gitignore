@@ -1,0 +1,6 @@
+tools/media-src/*.jpg
+tools/fonts/
+__pycache__/
+.wrangler/
+node_modules/
+worker/.dev.vars
