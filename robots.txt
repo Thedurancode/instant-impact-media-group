@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thedurancode.github.io/instant-impact-media-group/sitemap.xml
